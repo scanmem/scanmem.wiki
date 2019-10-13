@@ -1,0 +1,57 @@
+Welcome to the scanmem wiki!
+
+Some hints about using GameConqueror(Linux)<br>
+**scanman** is a console program to search the memory of a process using cryptic commands<br>
+**GameConqueror** is a graphical user interface(GUI) which makes the use of scanman much more easier
+
+### Usage of GameConqueror
+All you have to do is to run a program(game) and also run GameConqueror.<br>
+1. **First you have to tell GameConqueror which process you want to examine**<br>
+Lets say you want to play a game like _The Forest_ (using steams proton whatever)<br>
+_Its IMPORTANT to not just run the game(launcher), you have to be IN the game(after reloading a save game f.ex.)_<br>
+Hit CTRL+F (or click the monitor icon in GC) to open the process window<br>
+Sort the PID(process ids) so the highest PID number is on top _(not necessary but may be helpful)_<br>
+Select the process field to enter the name of the game _(here: The Forest; typing forest will do)_<br>
+You may find not only one process with this name as there may be more due to config or emulation<br>
+Steam proton running games looks like **Z:\path\steamapps\common\The Forest\TheForest.exe** _(letter/path may vary)_<br>
+2. **Decide what you are looking for**<br>
+Most people are looking for stuff like gold(money!!) or stats like life points, stamina, strenght,..<br>
+You can search for everything. But alas! It will take some time to figure out HOW it is stored..<br>
+Older games(dos!) tried to spend as little memory as possible. Therefore they used UINT8 for most values.<br>
+Obviously its impossible to store the value of 100000 pieces of gold in two bytes(max:65535).<br>
+So they used a different type for the gold like INT32(if +/- were important) otherwise UINT32.<br>
+To keep things EASY have a look at the following list, decide depending on game(dos/win/win32/whatever):<br>
+1.) **DOS-games using dosbox**: INT8/UINT8/INT16/UINT16<br>
+_Be warned: DOSgames tend to save values on ODD adresses sometimes, so search for INT16/UINT16 may fail_<br>
+2.) **Windows games(older ones)**: INT16/UINT16/INT32/UINT32<br>
+3.) **Windows games(recent ones)**: INT32/UINT32(mostly) INT64/UINT64(up today never seen)<br>
+4.) **Unity driven games**: a pain in the .. try FLOAT32 -.-<br>
+
+### Data value types
+There are various ways of storing data on a computer. The following list covers the "easier" integer values:<br>
+1.) **INT8(byte)**  1 Byte ; Integer signed value from -128 to 127; Very old(DOS-games?)<br>
+2.) **UINT8(byte)** 1 Byte ; Integer UNsigned value from 0 to 256; Very old(DOS-games)<br>
+3.) **INT16(word)** 2 Bytes; Integer signed value from -32768 to 32767; Old(DOS/Win3.11)<br>
+4.) **UINT16(word)** 2 Bytes; Integer UNsinged value from 0 to 65535; Old(DOS/Win3.11)<br>
+5.) **INT32(dword)** 4 Bytes; Integer signed value from -2147483648 to 2147483647<br>
+6.) **UINT32(dword)** 4 Bytes; Integer UNsigned value from 0 to 4294967296<br>
+7.) **INT64(dword)** 8 Bytes; Integer signed value from -9223372036854775808 to 9223372036854775807<br>
+8.) **UINT64(dword)** 8 Bytes; Integer UNsigned value from 0 to some pretty large number, longer than this text..<br>
+
+Unity-driven games stores data using floating point values (FLOAT32 should be tried first for them)<br>
+### **BUGS:**
+Depending on your linux distribution(Debian/Fedora/Ubuntu/..) and also your desktop environment(KDE/Mate/XFCE/..) it may be possible that switching from your game to GC(also known as "tabbing out" by windows users) makes your game hang(black screen, maybe the game music plays on.. but you cant see anything).
+
+To make one thing clear: There ARE some games which don't like being switched from fullscreen and then "tabbed out".
+You can try running problematic games in "windowed" mode to see if switching work.
+
+While testing Linux Mint 19.2 I activated COMPIZ and from that moment on.. playing a game was working but "tabbing out" left me always with a black screen -.- Switching back to Marco/Komposit solved this :)<br>
+
+### Workarounds
+Games may be crashing due to wrong usage of GC.<br>
+Adding a second virtual "desk" is very useful as you could switch to the "working desk" without problems.<br>
+Depending on configuration CTRL+ALT+ arrow key(left or right, up or down) switches around to other desks.<br>
+Then you may kill the hanging process of the game.<br>
+<br>
+If your mouse has also disappeared and keyboard seems non-working(blind typing), try CTRL+ALT+BACKSPACE.<br>
+_WARNING! This will restart the X-Server! You get back to login screen and ALL other programs will have been terminated!_<br>
