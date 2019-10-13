@@ -34,11 +34,37 @@ To get a quick overview about possible search parameters hover the mousepointer 
 You may enter one value like 100 OR a value range like 75..100 _(watch the two full stops between the numbers!)_<br>
 I had already figured out that the value of stamina in this game(the forest) is stored as a FLOAT32 number.<br>
 And it is _near_ 100.0 so if the stamina is already maxed(at the moment) it should be between 97..100!<br>
-1.) hit those "reload" button(or press CTRL+R) located right of the search symbol<br>
-2.) change the value type(from INT32) to FLOAT32<br>
-3.) leave the search "depht" at normal<br>
-4.) enter 97..100 in the search field<br>
-5.) hit the search symbol NOT the reload button!<br>
+01.) **hit the reload button** (or press CTRL+R) located right of the search symbol<br>
+02.) **change the value type**(from INT32) to FLOAT32<br>
+03.) leave the search "depht" at normal<br>
+04.) **enter 97..100** in the search field<br>
+05.) **hit the search symbol** or press CTRL+ENTER to start the search _(DO NOT hit the reload button!)_<br>
+The search takes between a couple of seconds up to some minutes. Be patient!<br>
+Usually there will be hundreds of thousands(if not millions) possible adresses found<br>
+Dont panic! We will see soon how to narrow the possibilities to a more "usable" size<br>
+06.) **Change something in the game**<br>
+In this case you should run around to drop your stamina<br>
+Hit ESC to stop your game and switch back to GC<br>
+07.) **Enter < in the search field**<br>
+This will look for any changes of already "found" adresses which has their values been **decreased**<br>
+08.) **hit the search symbol** once more to search for decreased values _(DO NOT hit the reload button!)_<br>
+This search will take some more time due to comparison of plenty adresses<br>
+09.) Get back to the game, "unpause" it and let the stamina increase until full(stand still)<br>
+Hit ESC to stop your game and switch back to GC<br>
+10.) **Enter > in the search field**<br>
+This will look for any changes of already "found" adresses which has their values been **increased**<br>
+11.) **hit the search symbol** again to search for increased values _(DO NOT hit the reload button!)_<br>
+12.) **enter 97..100** in the search field again and perform the next search<br>
+As the stamina should be near maximum this will cut any values below 97.0 and above 100.0<br>
+If the possible entries are below 10000 you can finally VIEW all of the<br>
+Set the sort order to values(not adresses) (hit the value colon once)<br>
+Go back to entry 06 and repeat until you get <50 entries<br>
+13.) Finally narrowed down to some dozens of adresses..<br>
+In this game there are TWO adresses which store the same value!<br>
+But only ONE of them is usable, it should be the one ending on xxxC.<br>
+Double click this adress to add it into the right window(or use contextmenu)<br>
+FREEZE the adress(hit the box left of the entry)<br>
+Go back to the game and see if the value changes while you are running. If not then.. congrats!<br>
 
 ### Data value types
 There are various ways of storing data on a computer. The following list covers the "easier" integer values:<br>
