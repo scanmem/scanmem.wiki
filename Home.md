@@ -14,7 +14,7 @@ Sort the PID(process ids) so the highest PID number is on top _(not necessary bu
 Select the process field to enter the name of the game _(here: The Forest; typing forest will do)_<br>
 You may find not only one process with this name as there may be more due to config or emulation<br>
 Steam proton running games looks like **Z:\path\steamapps\common\The Forest\TheForest.exe** _(letter/path may vary)_<br>
-2. **Decide what you are looking for**<br>
+2. **Decide which TYPE of data you are looking for**<br>
 Most people are looking for stuff like gold(money!!) or stats like life points, stamina, strenght,..<br>
 You can search for everything. But alas! It will take some time to figure out HOW it is stored..<br>
 Older games(dos!) tried to spend as little memory as possible. Therefore they used UINT8 for most values.<br>
@@ -26,6 +26,19 @@ _Be warned: DOSgames tend to save values on ODD adresses sometimes, so search fo
 2.) **Windows games(older ones)**: INT16/UINT16/INT32/UINT32<br>
 3.) **Windows games(recent ones)**: INT32/UINT32(mostly) INT64/UINT64(up today never seen)<br>
 4.) **Unity driven games**: a pain in the .. try FLOAT32 -.-<br>
+see https://en.wikipedia.org/wiki/List_of_Unity_games
+
+3. **The first search..**<br>
+Lets search for the adress which contains the value of stamina.<br>
+To get a quick overview about possible search parameters hover the mousepointer over the quotation mark.<br>
+You may enter one value like 100 OR a value range like 75..100 _(watch the two full stops between the numbers!)_<br>
+I had already figured out that the value of stamina in this game(the forest) is stored as a FLOAT32 number.<br>
+And it is _near_ 100.0 so if the stamina is already maxed(at the moment) it should be between 97..100!<br>
+1.) hit those "reload" button(or press CTRL+R) located right of the search symbol<br>
+2.) change the value type(from INT32) to FLOAT32<br>
+3.) leave the search "depht" at normal<br>
+4.) enter 97..100 in the search field<br>
+5.) hit the search symbol NOT the reload button!<br>
 
 ### Data value types
 There are various ways of storing data on a computer. The following list covers the "easier" integer values:<br>
