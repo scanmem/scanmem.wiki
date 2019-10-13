@@ -56,10 +56,10 @@ This will look for any changes of already "found" adresses which has their value
 11.) **hit the search symbol** again to search for increased values _(DO NOT hit the reload button!)_<br>
 12.) **enter 97..100** in the search field again and perform the next search<br>
 As the stamina should be near maximum this will cut any values below 97.0 and above 100.0<br>
-If the possible entries are below 10000 you can finally VIEW all of the<br>
+If the possible entries are below 10000 you can finally VIEW all of them<br>
 Set the sort order to values(not adresses) (hit the value colon once)<br>
 Go back to entry 06 and repeat until you get <50 entries<br>
-13.) Finally narrowed down to some dozens of adresses..<br>
+13.) **Finally narrowed down to some dozens of adresses..**<br>
 In this game there are TWO adresses which store the same value!<br>
 But only ONE of them is usable, it should be the one ending on xxxC.<br>
 Double click this adress to add it into the right window(or use contextmenu)<br>
@@ -87,7 +87,7 @@ You can try running problematic games in "windowed" mode to see if switching wor
 While testing Linux Mint 19.2 I activated COMPIZ and from that moment on.. playing a game was working but "tabbing out" left me always with a black screen -.- Switching back to Marco/Komposit solved this :)<br>
 
 ### Workarounds
-Games may be crashing due to wrong usage of GC.<br>
+Games may crash due to wrong usage of GC. Few games do just because of being scanned.<br>
 Adding a second virtual "desk" is very useful as you could switch to the "working desk" without problems.<br>
 Depending on configuration CTRL+ALT+ arrow key(left or right, up or down) switches around to other desks.<br>
 Then you may kill the hanging process of the game.<br>
