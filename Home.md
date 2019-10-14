@@ -3,8 +3,14 @@ Welcome to the scanmem wiki!
 Some hints about using GameConqueror(Linux)<br>
 **scanman** is a console program to search the memory of a process using cryptic commands<br>
 **GameConqueror** is a graphical user interface(GUI) which makes the use of scanman much more easier
+## DONT use cheating tools while playing multiplayer games!<br>
+Steam will BAN your account if they detect such .. utilities running on your system!<br>
+Various companies thread you with permanent bans:<br>
+You may have paid for the game.. but you will never be able to play it again due to cheating.. <br>
 
-### Usage of GameConqueror
+It seems safe(at the moment) to use them while playing solo. But this may change in the future.
+
+### Usage of GameConqueror<br>
 All you have to do is to run a program(game) and also run GameConqueror.<br>
 1. **First you have to tell GameConqueror which process you want to examine**<br>
 Lets say you want to play a game like _The Forest_ (using steams proton whatever)<br>
