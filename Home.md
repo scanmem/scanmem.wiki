@@ -72,8 +72,6 @@ else
     echo -ne '["=", false, "015 Zro                    ", '$(( RES_ADRESS_DEZ + 56 ))', "int32", "0", true], '>>$FILENAME
     echo -ne '["=", false, "016 Dunkle Materie         ", '$(( RES_ADRESS_DEZ + 60 ))', "int32", "28800", true], '>>$FILENAME
     echo -ne '["=", false, "017 Naniten                ", '$(( RES_ADRESS_DEZ + 64 ))', "int32", "0", true], '>>$FILENAME
-    echo -ne '["=", false, "505 Planet", 0, "string", "?", true], '>>$FILENAME
-    echo -ne '["=", false, "505 Planet Wachstum", 0, "int32", "100000", true], '>>$FILENAME
     echo -ne '["=", false, "999 --------------------", 0, "string", "?", true]'>>$FILENAME
 fi
 if [ $START == 1 ]; then
