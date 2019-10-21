@@ -2,7 +2,86 @@ Welcome to the scanmem wiki!
 
 Some hints about using GameConqueror(Linux)<br>
 **scanman** is a console program to search the memory of a process using cryptic commands<br>
-**GameConqueror** is a graphical user interface(GUI) which makes the use of scanman much more easier
+**GameConqueror** is a graphical user interface(GUI) which makes the use of scanman much more easier<br>
+Do not expect GC to do the cheating stuff for you or to do so just by hitting a button!<br>
+Its not as easy like that!<br>
+Using GC will let you search the memory of a program for values or just plain text.<br>
+Unlike old plain dos games which stores game data at the "same" place any time you reload a game, modern games tend to move stuff around.<br>
+GC is not yet able to let you use relative adresses like (gamename.exe+$0bfe20). Which *would* be very sweet..<br>
+
+In short: Even if you already had found parts of the "structure" how your game stores stuff, every reload will make your adress-list invalid due to this "memory wandering".<br>
+<br>
+Some game data may appear in the same order.<br>
+So if you are able to find the "gold" value(like buying/selling stuff ingame) there may be other interesting data around that very adress.<br>
+For example a game like.. Stellaris stores data like:<br>
+xxxxxx4 INT32 energy credits<br>
+xxxxxx8 INT32 minerals<br>
+xxxxxxc INT32 food<br>
+xxxxx1c INT32 power?<br>
+xxxxx20 INT32 unity<br>
+--and some more--<br>
+As I dont want to spend my time over and over again by typing in those names of adresses or whatever I made a script which automate the process of filling a table usable by GC.
+With this little crap of code I now have to find ONLY the valid adress of minerals in the game once(every time after a reload). Run the script, insert the minerals adress(lowered by 4) and load the table into GC. Sweet.<br>
+You are free to use the script, alter it to your wishes, whatever.<br>
+But watch the ending of line "999-something" as.. it is important as it differs from the lines above. It acts as an ending code for the table. So removing it completely(without altering the line above it accordingly) will stop GC from using it!<br>
+If you really dont get it how it works.. try to SAVE a GC table and examine that.. kind of thing. One missing space, one "," too many and it wont work. Just alter the script to your needs.<br>
+<br>
+You DONT have to use that script. If you are after just on value(gooold!) then just using GC without it will do better!<br>
+Its just an example how to get plenty(already found) adresses with little work into a table.<br>
+And: It wont work for your game! You have to alter anything accordingly to your game!!<br>
+<br>
+_Please! Dont ask me about those table thing. I dont know anything about those syntax and how it works._
+_I just created and changed stuff to my likening. Somehow it works. Thats enough for me :)_
+```bash
+#!/bin/bash
+# this script creates a GameConqueror-cheat-file for Stellaris(ressources)
+# Attention! 
+#  You have to find the adress of minerals for yourself EACH time you play the game!
+#  You MUST type 0x first followed by your minerals adress minus 4!
+#  For example: Found adress is 123458 so your entry must looks like: 0f123454
+#  I was too lazy to automate the 0x and -4 thing, sorry.. Hey, it just works :D
+#  And please ignore the german stuff below, you know i AM lazy! ^^
+clear
+FILENAME="stellaris1"
+START=0
+LAST=0
+echo "Stellarischeat: Script to create GameConqueror Cheat-Adresslist"
+echo "It creates an adresslist(local path) with name: $FILENAME"
+echo.
+echo "Baseadress for minerals (empty input cancels):"
+echo " minerals     : (adress has to be decreased by 4)"
+echo "!Input MUST start with 0x !"
+read RES_ADRESS_HEX
+if [ ${#RES_ADRESS_HEX} == 0 ]; then
+ echo "I wont do anything!"
+else
+    RES_ADRESS_DEZ=$(printf "%d\n" $RES_ADRESS_HEX)
+    echo '{"cheat_list": ['>$FILENAME
+    START=1
+    echo -ne '["=", false, "001 Energie-Credits              70000k", '$(( RES_ADRESS_DEZ +  0 ))', "int32", "69858535", true], '>>$FILENAME
+    echo -ne '["=", false, "002 Mineralien                   35000k", '$(( RES_ADRESS_DEZ +  4 ))', "int32", "34900000", true], '>>$FILENAME
+    echo -ne '["=", false, "003 Nahrung                      35000k", '$(( RES_ADRESS_DEZ +  8 ))', "int32", "35000000", true], '>>$FILENAME
+    echo -ne '["=", false, "007 Einfluss                      1000k", '$(( RES_ADRESS_DEZ + 24 ))', "int32", "970000", true], '>>$FILENAME
+    echo -ne '["=", false, "008 Einigkeit                          ", '$(( RES_ADRESS_DEZ + 28 ))', "int32", "1439274", true], '>>$FILENAME
+    echo -ne '["=", false, "009 Legierungen                  35000k", '$(( RES_ADRESS_DEZ + 32 ))', "int32", "21706709", true], '>>$FILENAME
+    echo -ne '["=", false, "010 Konsumg\u00fcter                  35000k", '$(( RES_ADRESS_DEZ + 36 ))', "int32", "34000000", true], '>>$FILENAME
+    echo -ne '["=", false, "011 Fl\u00fcchtige Teilchen", '$(( RES_ADRESS_DEZ + 40 ))', "int32", "1024000", true], '>>$FILENAME
+    echo -ne '["=", false, "012 Exotische Gase         ", '$(( RES_ADRESS_DEZ + 44 ))', "int32", "1998400", true], '>>$FILENAME
+    echo -ne '["=", false, "013 Seltene Kristalle      ", '$(( RES_ADRESS_DEZ + 48 ))', "int32", "2992800", true], '>>$FILENAME
+    echo -ne '["=", false, "014 Lebendes Metall        ", '$(( RES_ADRESS_DEZ + 52 ))', "int32", "0", true], '>>$FILENAME
+    echo -ne '["=", false, "015 Zro                    ", '$(( RES_ADRESS_DEZ + 56 ))', "int32", "0", true], '>>$FILENAME
+    echo -ne '["=", false, "016 Dunkle Materie         ", '$(( RES_ADRESS_DEZ + 60 ))', "int32", "28800", true], '>>$FILENAME
+    echo -ne '["=", false, "017 Naniten                ", '$(( RES_ADRESS_DEZ + 64 ))', "int32", "0", true], '>>$FILENAME
+    echo -ne '["=", false, "505 Planet", 0, "string", "?", true], '>>$FILENAME
+    echo -ne '["=", false, "505 Planet Wachstum", 0, "int32", "100000", true], '>>$FILENAME
+    echo -ne '["=", false, "999 --------------------", 0, "string", "?", true]'>>$FILENAME
+fi
+if [ $START == 1 ]; then
+    echo -ne ']}'>>$FILENAME
+fi
+```
+
+
 ## DONT use cheating tools while playing multiplayer games!<br>
 Steam will BAN your account if they detect such .. utilities running on your system!<br>
 Various companies thread you with permanent bans:<br>
