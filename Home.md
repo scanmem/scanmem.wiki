@@ -1,13 +1,13 @@
 Welcome to the scanmem wiki!
 
 Some hints about using GameConqueror(Linux)<br>
-**scanman** is a console program to search the memory of a process using cryptic commands<br>
-**GameConqueror** is a graphical user interface(GUI) which makes the use of scanman much more easier<br>
+**scanmem** is a console program to search the memory of a process using cryptic commands<br>
+**GameConqueror** is a graphical user interface(GUI) which makes the use of scanmem much more easier<br>
 Do not expect GC to do the cheating stuff for you or to do so just by hitting a button!<br>
 Its not as easy like that!<br>
 Using GC will let you search the memory of a program for values or just plain text.<br>
 Unlike old plain dos games which stores game data at the "same" place any time you reload a game, modern games tend to move stuff around.<br>
-GC is not yet able to let you use relative addresses like (gamename.exe+$0bfe20). Which *would* be very sweet..<br>
+GC is not yet able to let you use relative addresses like (`gamename.exe+$0bfe20`). Which *would* be very sweet..<br>
 
 In short: Even if you already have found parts of the "structure" how your game stores stuff, every reload will make your address-list invalid due to this "memory wandering".<br>
 <br>
