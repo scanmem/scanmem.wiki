@@ -72,6 +72,50 @@ MOST OF TIME YOU MUST EXECUTE `reset' IMMEDIATELY AFTER CHANGING scan_data_type
 * `option endianness 1` endianness of data(little endian)
 * `option endianness 2` endianness of data(big endian)
 
+Obviously this was taken from the interactive help command but it may be better to read this way.
 
-Obviously this was taken from the interactive help command but it is perhaps better to read this way.
+## Accessing scanmem using scripting
+We can use a script with the following line to set the data type to string and then search for the string `Gandalf the grey`, list all possible hits and exit the interactive mode.
+The $procid has to be replaced by the correct pid first!
+```
+sudo scanmem -p $procid -e -c 'option scan_data_type string;" Gandalf the grey;list;exit'
+```
 
+
+Another example while searching for an array of bytes(for a guy named Marcus) encoded in hex, the string is zero terminated and an exclamation mark follows for uniquifying.. Screen output piped to test.dat for further processing:
+```
+sudo scanmem -p $procid -e -c 'option scan_data_type bytearray;4D 61 72 63 75 73 00 21;list;exit'>test.dat
+```
+
+Even with proper command usage there may be the following error message:
+```
+info: we currently have 1 matches.
+info: match identified, use "set" to modify value.
+info: enter "help" for other commands.
+1> list
+warn: handler__list(): couldn't get terminal size.
+warn: get_pager(): couldn't get $PAGER, falling back to `more`
+1> exit
+```
+But the contempt of test.dat is as desired so we can safely ignore the error message!
+>[ 0]       908f35,  8 +       441f35,  misc, 4d 61 72 63 75 73 00 21, [bytearray]
+
+
+And the last line should then do the magic to store the address of the matching bytearray in base_hex:
+```
+base_hex=`cat test.dat | grep -m 1 "$SEARCH_AOB" | awk '{print $3}' | tr -d ','`
+```
+**Explanation:**<br>
+**cat** crawls through the contempt of test.dat,<br>
+**grep** then searches for the first appearance of SEARCH_AOB(it is equal to `4d 61 72 63 75 73 00 21`),<br>
+**awk** cuts anything except the third "colon" away and finally<br>
+**tr** gets rid of the `,`<br>
+so we get a clean address stored in base_hex(908f35).
+
+Which still is unusable until we convert it from hex to decimal:
+```
+BASE_ADDRESS_HEX="0x$base_hex"
+BASE_ADDRESS_DEZ=$(printf "%d\n" $BASE_ADDRESS_HEX)
+```
+We could shorten the script commands further down but then only geeks would understand them..<br>
+Anyway it *should* work this way.
