@@ -38,7 +38,7 @@ _I just created and changed stuff to my likening. Somehow it works. That's enoug
 # Attention! 
 #  You have to find the address of minerals for yourself EACH time you play the game!
 #  You MUST type 0x first followed by your minerals address minus 4!
-#  For example: Found address is 123458 so your entry must looks like: 0f123454
+#  For example: Found address is 123458 so your entry must looks like: 0x123454
 #  I was too lazy to automate the 0x and -4 thing, sorry.. Hey, it just works :D
 #  And please ignore the german stuff below, you know i AM lazy! ^^
 clear
