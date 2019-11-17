@@ -100,11 +100,20 @@ warn: get_pager(): couldn't get $PAGER, falling back to `more`
 But the contempt of test.dat is as desired so we can safely ignore those error message.
 >[ 0]       908f35,  8 +       441f35,  misc, 4d 61 72 63 75 73 00 21, [bytearray]
 
+But the given array of bytes `4D 61 72 63 75 73 00 21` has been changed by scanmems output to `4d 61 72 63 75 73 00 21`.<br>
+Precisely any letter changes to lower case(4D -> 4d).
+So we must convert the search pattern to lower cases directly before using grep .<br>
+In this example the variable SEARCH_AOB (`4D 61 72 63 75 73 00 21`) is being used.<br>
+(This line must be removed if scanmem returns upper case letters only in the future)
+```
+SEARCH_AOB="$(echo $SEARCH_AOB | tr '[A-Z]' '[a-z]')"
+```
 
 And the last line should then do the magic to store the address of the matching bytearray in base_hex:
 ```
 base_hex=`cat test.dat | grep -m 1 "$SEARCH_AOB" | awk '{print $3}' | tr -d ','`
 ```
+
 **Explanation:**<br>
 **cat** prints the contempt of test.dat to standard output,<br>
 **grep** then searches for the first appearance of SEARCH_AOB(`4d 61 72 63 75 73 00 21`),<br>
