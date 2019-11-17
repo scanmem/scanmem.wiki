@@ -37,5 +37,41 @@ In this case the process id would be 2759 for firefox.<br>
 `<` match values that have decreased or less than some number<br>
 `!=` match values that have changed or different from some number<br>
 `=` match values that have not changed or equal to some number<br>
-`version`    print current version<br>
-`lregions`   list all known regions<br>
+`version` print current version<br>
+`lregions` list all known regions<br>
+`dregion` delete a known region by region-id<br>
+`snapshot` take a snapshot of the current process state<br>
+`pid` print current pid, or attach to a new process<br>
+`reset` forget all matches, and reinitialise regions<br>
+`delete` delete known matches by match-id<br>
+`list` list currently known matches<br>
+`set` change known matches to specified value<br>
+
+The option commands..<br>
+* `option scan_data_type int` data type set to integer of any width **default**
+* `option scan_data_type number` data type set to integer or float
+* `option scan_data_type float` data type set to float of any width
+* `option scan_data_type int8` data type set to int8
+* `option scan_data_type int16` data type set to int16
+* `option scan_data_type int32` data type set to int32
+* `option scan_data_type int64` data type set to int64
+* `option scan_data_type float32` data type set to float32
+* `option scan_data_type float64` data type set to float64
+* `option scan_data_type bytearray` data type set to bytearray
+* `option scan_data_type string` data type set to string
+
+MOST OF TIME YOU MUST EXECUTE `reset' IMMEDIATELY AFTER CHANGING scan_data_type
+
+* `option region_scan_level 1` scans heap, stack and executable only
+* `option region_scan_level 2` heap, stack executable and bss only **default**
+* `option region_scan_level 3` scans everything(e.g. other libs) (increases chances of crashing)
+
+* `option dump_with_ascii 1` whether to print ascii characters with a memory dump (1=y/0=n)
+
+* `option endianness 0` endianness of data(host endian) **default**
+* `option endianness 1` endianness of data(little endian)
+* `option endianness 2` endianness of data(big endian)
+
+
+Obviously this was taken from the interactive help command but it is perhaps better to read this way.
+
