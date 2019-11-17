@@ -115,7 +115,7 @@ so we get a clean address stored in base_hex(908f35).
 Which still is unusable until we convert it from hex to decimal:
 ```
 BASE_ADDRESS_HEX="0x$base_hex"
-BASE_ADDRESS_DEZ=$(printf "%d\n" $BASE_ADDRESS_HEX)
+BASE_ADDRESS_DEC=$(printf "%d\n" $BASE_ADDRESS_HEX)
 ```
 We could shorten the script commands further down but then only geeks would understand them..<br>
 Anyway it *should* work this way.
