@@ -1,7 +1,7 @@
 Welcome to the scanmem wiki!
 
 Some hints about using GameConqueror(Linux)<br>
-**scanmem** is a console program to search the memory of a process using cryptic commands<br>
+**scanmem** is a console program to search the memory of a process using cryptic commands(see [scanmem examples](https://github.com/scanmem/scanmem/wiki/scanmem-examples))<br>
 **GameConqueror** is a graphical user interface(GUI) which makes the use of scanmem much more easier<br>
 Do not expect GC to do the cheating stuff for you or to do so just by hitting a button!<br>
 Its not as easy like that!<br>
