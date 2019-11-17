@@ -97,7 +97,7 @@ warn: handler__list(): couldn't get terminal size.
 warn: get_pager(): couldn't get $PAGER, falling back to `more`
 1> exit
 ```
-But the contempt of test.dat is as desired so we can safely ignore the error message!
+But the contempt of test.dat is as desired so we can safely ignore those error message.
 >[ 0]       908f35,  8 +       441f35,  misc, 4d 61 72 63 75 73 00 21, [bytearray]
 
 
