@@ -127,4 +127,16 @@ BASE_ADDRESS_HEX="0x$base_hex"
 BASE_ADDRESS_DEC=$(printf "%d\n" $BASE_ADDRESS_HEX)
 ```
 We could shorten the script commands further down but then only geeks would understand them..<br>
-Anyway it *should* work this way.
+
+I wanted to use the variable SEARCH_AOB(`4d 61 72 63 75 73 00 21`) in the script but unfortunately it turned out that the shell does not want it that way.
+While the following line DOES work as intended..
+```
+base_hex=`cat mm6.dat | grep -m 1 "$SEARCH_AOB" | awk '{print $3}' | tr -d ','`
+```
+none of them works due to encapsulation `'`:
+```
+sudo scanmem -p $procid -e -c 'option scan_data_type bytearray;$SEARCH_AOB;list;exit'>mm6.dat
+sudo scanmem -p $procid -e -c 'option scan_data_type bytearray;$((SEARCH_AOB));list;exit'>mm6.dat
+sudo scanmem -p $procid -e -c 'option scan_data_type bytearray;$[ SEARCH_AOB ];list;exit'>mm6.dat
+```
+So I have to enter the bytearry manually everytime it changes :tired_face: 
