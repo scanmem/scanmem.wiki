@@ -107,7 +107,7 @@ base_hex=`cat test.dat | grep -m 1 "$SEARCH_AOB" | awk '{print $3}' | tr -d ','`
 ```
 **Explanation:**<br>
 **cat** crawls through the contempt of test.dat,<br>
-**grep** then searches for the first appearance of SEARCH_AOB(it is equal to `4d 61 72 63 75 73 00 21`),<br>
+**grep** then searches for the first appearance of SEARCH_AOB(`4d 61 72 63 75 73 00 21`),<br>
 **awk** cuts anything except the third "colon" away and finally<br>
 **tr** gets rid of the `,`<br>
 so we get a clean address stored in base_hex(908f35).
