@@ -1,4 +1,9 @@
-Welcome to the scanmem wiki!
+# scanmem/gameconqueror Wiki
+
+Maybe useful links:<br>
+[Scanmem-examples](https://github.com/scanmem/scanmem/wiki/scanmem-examples)<br>
+[Installing-gameconqueror](https://github.com/scanmem/scanmem/wiki/installing-gameconqueror)<br>
+
 
 Some hints about using GameConqueror(Linux)<br>
 **scanmem** is a console program to search the memory of a process using [cryptic commands](https://github.com/scanmem/scanmem/wiki/scanmem-examples)<br>
