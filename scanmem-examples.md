@@ -87,7 +87,8 @@ Another example while searching for an array of bytes(for a guy named Marcus) en
 sudo scanmem -p $procid -e -c 'option scan_data_type bytearray;4D 61 72 63 75 73 00 21;list;exit'>test.dat
 ```
 
-Even with proper command usage there may be the following error message:
+Even with proper command usage there may be the following error message:<br>
+_(Fixed since [20-nov-2020](https://github.com/scanmem/scanmem/commit/5090ff26f96da371c979bf7bb1cf42698666bca3))_
 ```
 info: we currently have 1 matches.
 info: match identified, use "set" to modify value.
