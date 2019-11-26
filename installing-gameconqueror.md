@@ -92,3 +92,7 @@ But anyway I run the first command TWICE as in the second run no error message a
 
 The second command finally installs(moves the binaries to **/usr/bin**). You can check the timestamp of the files to see the difference.<br>
 From this point on you can run the updated scanmem or gameconqueror directly from the commandline.
+
+There is a difference in running gameconqueror from the commandline: you can see all its output in the console. Which may help understand the way scanmem works if called by gameconqueror.
+
+If run from the menu no commandline is opened so.. less spam but also less information.
