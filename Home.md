@@ -83,8 +83,13 @@ if [ $START == 1 ]; then
     echo -ne ']}'>>$FILENAME
 fi
 ```
-
-
+Hint: Since gameconqueror v.18dev+ the above table will not work as the(now unnessessary) "=", has been removed!
+```bash
+# old table setup(up to debian 10 stable gameconqueror(v.17)):
+{"cheat_list": [["=", false, "Gold", 139904338223572, "int32", "35738", true]]}
+# new table setup(from gameconqueror ~dev v.18+):
+{"cheat_list": [[false, "Gold", 139904338223572, "int32", "35738", true]]}
+```
 ## DON'T use cheating tools while playing multiplayer games EVER!<br>
 Steam will BAN your account if they detect such .. utilities are running on your system!<br>
 Various companies thread you with permanent bans:<br>
